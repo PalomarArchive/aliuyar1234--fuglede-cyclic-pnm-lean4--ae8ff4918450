@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Fuglede’s Conjecture on Cyclic Groups of Orders pⁿm and pⁿqᵃm"
+  description: >-
+    A nonempty subset of the cyclic group of order pⁿm admits an orthogonal
+    basis of characters exactly when it tiles by translation, for p prime,
+    n ≥ 1 and m square-free and coprime to p. Every spectral size divides
+    the order. For fixed factorization the spectrum determines a common tiling
+    complement. At size pᵛs in order pⁿst, with 0 ≤ v ≤ n, positive s and t,
+    gcd(s,t) = gcd(p,st) = 1 and the largest power of two dividing t less
+    than p, the equivalence holds and both members of a spectral pair project
+    injectively to a spectral pair modulo pⁿs. For distinct primes p and q,
+    positive n and a, and square-free m coprime to pq, every tile of the
+    cyclic group of order pⁿqᵃm is spectral. The converse and a common
+    complement hold for odd p with p > gcd(2,m) q^(a−1) for odd q or
+    p > 2^a for q = 2.
+  authors: ["Ali Uyar"]
+  responsible_maintainers: ["Ali Uyar"]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, math.FA]
+  msc2020: ["05B45", "43A40", "20K01"]
+
+sources:
+  - title: "Fuglede’s Conjecture on Cyclic Groups of Orders pⁿm and pⁿqᵃm"
+    authors: ["Ali Uyar"]
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.25109611"
+    location: "Section 1, Theorems A, B and C"
+    relationship: formalizes
+    note: "The author’s preprint and accompanying Lean development. Project page https://aliuyar.dev/math/fuglede-cyclic-groups-pnm-lean4/"
+  - title: "Fuglede's Conjecture for Cyclic Groups of Square-free Order"
+    authors: ["Hu Tan", "Ying Zhang"]
+    type: paper
+    id: "https://arxiv.org/abs/2610.02218"
+    relationship: adapts
+    note: "A extends the square-free equivalence. The proof develops the odd-prime elimination argument in Lean."
+  - title: "Fuglede's conjecture holds on ℤ/(pᵃqᵇ)"
+    authors: ["Zi-Jian Song", "Wei-Jie Wang"]
+    type: paper
+    id: "https://arxiv.org/abs/2611.38476"
+    relationship: background
+    note: "C allows a square-free cofactor. For cofactor one, this paper gives the equivalence without the bounds in C."
+  - title: "Fuglede's Conjecture on Cyclic Groups of Square-Free Order: The Case of Rapidly Growing Prime Factors"
+    authors: ["Gábor Somlai"]
+    type: paper
+    id: "https://arxiv.org/abs/2607.26534"
+    relationship: background
+    note: "Earlier square-free results including the converse for rapidly growing prime factors."
+
+related_formalizations:
+  - id: "https://github.com/aliuyar1234/verified-math-bounds/tree/f985e770dd5af648e6344a0302ead8e1726beefc/190-fuglede-conjecture-r1-zn/lean"
+    relationship: adapts
+    note: "Port of Ali Uyar’s archived Lean 4.34.0 proof to Lean 4.35.0 with public modules and separate Comparator statements."
+
+status:
+  scope: >-
+    The three equivalences with their stated hypotheses, the three explicit
+    complements, size divisibility in A, projection in B and the unrestricted
+    tile-to-spectral implication in C. The general converse in C, three
+    arbitrary repeated primes and the real line are outside this development.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents operated by Ali Uyar assisted with mathematical
+        proofs, Lean formalization, exact finite verification, internal audit
+        and manuscript preparation. The original release does not specify
+        a complete model list.
+    - method: agent
+      framework: "Codex"
+      tool_setup: >-
+        An agent ported the archived proof to Lean 4.35.0 and prepared
+        the statement module, proof entry points, metadata and workflow.
+  notes: "The finite checks in the original release are independent of the Lean proof."
+
+fidelity:
+  divergences: >-
+    No weakening of Theorems A–C is intended. The formal reverse implication
+    in C also permits zero exponents. The B projection uses the standard
+    quotient homomorphism on both sets.
+review:
+  status: self-assessed
+  notes: >-
+    The original release contains an AI-assisted internal referee audit
+    and a Lean verification report. Independent human peer review is pending.
+alignment:
+  namespace: FugledeCyclic.Results
+  statements:
+    - source: "Theorem A"
+      lean: FugledeCyclic.Results.theoremA
+      module: Solution
+      status: proved
+    - source: "Theorem B"
+      lean: FugledeCyclic.Results.theoremB
+      module: Solution
+      status: proved
+    - source: "Theorem C"
+      lean: FugledeCyclic.Results.theoremC
+      module: Solution
+      status: proved
+acknowledgements: "Lean and Mathlib contributors, and Hu Tan and Ying Zhang for the square-free argument."

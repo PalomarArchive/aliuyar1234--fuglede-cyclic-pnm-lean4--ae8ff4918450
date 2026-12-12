@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FugledeCyclic.Results.theoremA",
+    "FugledeCyclic.Results.theoremA_size_dvd",
+    "FugledeCyclic.Results.theoremA_common_complement",
+    "FugledeCyclic.Results.theoremB",
+    "FugledeCyclic.Results.theoremB_common_complement",
+    "FugledeCyclic.Results.theoremB_projection",
+    "FugledeCyclic.Results.theoremC",
+    "FugledeCyclic.Results.theoremC_common_complement",
+    "FugledeCyclic.Results.theoremC_tile_to_spectral"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
